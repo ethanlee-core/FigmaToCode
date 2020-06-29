@@ -1,4 +1,4 @@
-import { AltBlendMixin } from "../../common/altMixins";
+import { AltBlendMixin } from "../../altNodes/altMixins";
 
 /**
  * https://tailwindcss.com/docs/box-shadow/
