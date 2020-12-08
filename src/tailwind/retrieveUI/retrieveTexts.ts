@@ -1,8 +1,9 @@
 import { AltSceneNode, AltTextNode } from "../../altNodes/altMixins";
 import { tailwindNearestColor } from "../builderImpl/tailwindColor";
-import { TailwindTextBuilder, convertFontWeight } from "../tailwindTextBuilder";
+import { TailwindTextBuilder } from "../tailwindTextBuilder";
 import { rgbTo6hex } from "../../common/color";
 import { retrieveTopFill } from "../../common/retrieveFill";
+import { convertFontWeight } from "../../common/convertFontWeight";
 
 export const retrieveTailwindText = (
   sceneNode: Array<AltSceneNode>
@@ -95,7 +96,10 @@ const style = (node: AltTextNode): string => {
       .replace(" ", "")
       .toLowerCase();
 
-    comp += `font-weight: ${convertFontWeight(value)}; `;
+    const weight = convertFontWeight(value);
+    if (weight) {
+      comp += `font-weight: ${weight}; `;
+    }
   }
 
   if (node.fontSize !== figma.mixed) {
